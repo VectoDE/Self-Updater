@@ -33,7 +33,7 @@ RUN version="$(go list -m -f '{{.Version}}' github.com/docker/compose/v5)" \
       -o /out/docker-compose github.com/docker/compose/v5/cmd
 
 # The Docker CLI from the official image, which is rebuilt with each Go release.
-FROM docker:29.10.0-cli-alpine3.24@sha256:34507eb5069d8be82c95dd3b6987d4250fd5fee49b82e2509b7d7a7030740d6d AS docker-cli
+FROM docker:29.10.1-cli-alpine3.24@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25 AS docker-cli
 
 FROM node:24-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
 LABEL org.opencontainers.image.source="https://github.com/VectoDE/Self-Updater" \
