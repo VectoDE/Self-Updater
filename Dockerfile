@@ -9,7 +9,7 @@
 # --group-add. See "Run in a container" in the README.
 
 # Base image pinned by digest; Dependabot proposes updates.
-FROM node:24-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
+FROM node:24-alpine3.24@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS build
 WORKDIR /build
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
@@ -35,7 +35,7 @@ RUN version="$(go list -m -f '{{.Version}}' github.com/docker/compose/v5)" \
 # The Docker CLI from the official image, which is rebuilt with each Go release.
 FROM docker:29.10.1-cli-alpine3.24@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25 AS docker-cli
 
-FROM node:24-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+FROM node:24-alpine3.24@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
 LABEL org.opencontainers.image.source="https://github.com/VectoDE/Self-Updater" \
       org.opencontainers.image.description="Keeps a server checkout in sync with its Git repository" \
       org.opencontainers.image.licenses="Apache-2.0"
