@@ -19,7 +19,7 @@ RUN npm run build && npm pack --ignore-scripts --pack-destination /tmp
 
 # Docker Compose built from source with the current Go release and dependency fixes: the published binaries and the
 # Alpine package carry known vulnerabilities. Cross-compiled on the build platform, so arm64 builds fast.
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS compose
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS compose
 ARG TARGETOS
 ARG TARGETARCH
 ENV CGO_ENABLED=0 GOFLAGS=-trimpath GOTOOLCHAIN=local
