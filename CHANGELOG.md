@@ -5,6 +5,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [4.2.3] - 2026-12-17
+
+### Changed
+
+- fix(deps): combine security and development updates (#59)
+- chore(deps): bump docker (#48)
+- chore(deps-dev): bump the development group across 1 directory with 8 updates (#46)
+- chore(deps): bump github.com/containerd/containerd/v2 in /docker/compose (#45)
+- chore(deps): bump node from `44fce69` to `116b800` (#33)
+
 ## [4.2.2] - 2026-11-18
 
 ### Security
@@ -143,7 +153,8 @@ with Git fallback, Docker Compose, hooks, `run-once`, `status` and `validate`. N
 
 First release as `self-updater`.
 
-[Unreleased]: https://github.com/VectoDE/Self-Updater/compare/v4.2.2...HEAD
+[Unreleased]: https://github.com/VectoDE/Self-Updater/compare/v4.2.3...HEAD
+[4.2.3]: https://github.com/VectoDE/Self-Updater/compare/v4.2.2...v4.2.3
 [4.2.2]: https://github.com/VectoDE/Self-Updater/compare/v4.2.1...v4.2.2
 [4.2.1]: https://github.com/VectoDE/Self-Updater/compare/v4.2.0...v4.2.1
 [4.2.0]: https://github.com/VectoDE/Self-Updater/compare/v4.1.2...v4.2.0
