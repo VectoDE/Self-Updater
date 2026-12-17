@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [4.2.4] - 2026-12-17
+
+### Changed
+
+- CI: GitHub Actions updated to their latest pinned releases (actions group, 9 updates, #62).
+
 ## [4.2.3] - 2026-12-17
 
 ### Changed
@@ -153,7 +159,8 @@ with Git fallback, Docker Compose, hooks, `run-once`, `status` and `validate`. N
 
 First release as `self-updater`.
 
-[Unreleased]: https://github.com/VectoDE/Self-Updater/compare/v4.2.3...HEAD
+[Unreleased]: https://github.com/VectoDE/Self-Updater/compare/v4.2.4...HEAD
+[4.2.4]: https://github.com/VectoDE/Self-Updater/compare/v4.2.3...v4.2.4
 [4.2.3]: https://github.com/VectoDE/Self-Updater/compare/v4.2.2...v4.2.3
 [4.2.2]: https://github.com/VectoDE/Self-Updater/compare/v4.2.1...v4.2.2
 [4.2.1]: https://github.com/VectoDE/Self-Updater/compare/v4.2.0...v4.2.1
