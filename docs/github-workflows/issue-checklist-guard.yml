@@ -1,0 +1,86 @@
+name: Issue Checklist Guard
+
+# Rule: no closed issue may contain unchecked task-list items or open
+# sub-issues. Such issues are reopened with a comment listing what is open.
+# Checkboxes inside fenced code blocks do not count.
+
+on:
+  issues:
+    types: [closed]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: issue-checklist-guard-${{ github.event.issue.number || 'sweep' }}
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: Reopen closed issues with open tasks
+    if: ${{ !github.event.issue.pull_request }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write
+    steps:
+      - name: Check closed issues and reopen unfinished ones
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          EVENT_NUMBER: ${{ github.event.issue.number }}
+          SENDER: ${{ github.event.sender.login }}
+        run: |
+          set -euo pipefail
+          cat > /tmp/guard.py << 'PY'
+          import json, os, re, subprocess, sys
+          repo = os.environ["REPO"]
+          def gh(*args):
+              return subprocess.check_output(["gh", *args], text=True)
+          def open_tasks(body):
+              tasks, fence = [], False
+              for line in (body or "").splitlines():
+                  if re.match(r"\s*(```|~~~)", line):
+                      fence = not fence; continue
+                  if fence: continue
+                  m = re.match(r"\s*(?:[-*+]|\d+[.)])\s+\[ \]\s+(.*)", line)
+                  if m: tasks.append(m.group(1)[:160].replace("@", "@\u200b").replace("#", "#\u200b"))
+              return tasks
+          numbers = []
+          if os.environ.get("EVENT_NUMBER"):
+              sender = os.environ.get("SENDER", "")
+              if sender.endswith("[bot]"):
+                  print(f"Closed by bot {sender}, skipping."); sys.exit(0)
+              perm = subprocess.run(["gh","api",f"repos/{repo}/collaborators/{sender}/permission","--jq",".permission"],
+                                    capture_output=True, text=True).stdout.strip() or "none"
+              if perm not in ("admin", "maintain", "write"):
+                  print(f"Closed by {sender} without write access ({perm}), skipping."); sys.exit(0)
+              numbers = [int(os.environ["EVENT_NUMBER"])]
+          else:
+              out = gh("api", "--paginate", f"repos/{repo}/issues?state=closed&per_page=100",
+                       "--jq", ".[] | select(.pull_request == null) | .number")
+              numbers = [int(n) for n in out.split()]
+          for num in numbers:
+              issue = json.loads(gh("api", f"repos/{repo}/issues/{num}"))
+              if issue["state"] != "closed":
+                  continue
+              tasks = open_tasks(issue.get("body"))
+              summary = issue.get("sub_issues_summary") or {}
+              open_subs = (summary.get("total") or 0) - (summary.get("completed") or 0)
+              if not tasks and open_subs <= 0:
+                  print(f"#{num}: all tasks done, stays closed."); continue
+              lines = ["Reopened automatically: this issue was closed although not everything is done.", ""]
+              if tasks:
+                  lines += [f"**Open tasks ({len(tasks)}):**", ""] + [f"- {t}" for t in tasks[:25]]
+                  if len(tasks) > 25: lines.append(f"- ... and {len(tasks)-25} more")
+                  lines.append("")
+              if open_subs > 0:
+                  lines += [f"**Open sub-issues:** {open_subs} of {summary.get('total')}", ""]
+              lines.append("Rule: an issue is only closed once all tasks are checked off with evidence "
+                           "and all sub-issues are done. Please finish them, check them off, then close again.")
+              gh("issue", "reopen", str(num), "--repo", repo, "--comment", "\n".join(lines))
+              print(f"#{num}: reopened ({len(tasks)} open tasks, {open_subs} open sub-issues).")
+          PY
+          python3 /tmp/guard.py
