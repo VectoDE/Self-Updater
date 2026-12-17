@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- CI: GitHub Actions updated to their latest pinned releases (actions group, 9 updates, #62).
+
 ## [4.2.3] - 2026-12-17
 
 ### Changed
