@@ -165,7 +165,7 @@ jobs:
           docker run --rm --entrypoint docker self-updater:ci compose version
       - name: Export for the vulnerability scan
         run: docker save self-updater:ci --output "$GITHUB_WORKSPACE/image.tar"
-      - uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+      - uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
         with:
           scan-args: |-
             scan
