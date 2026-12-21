@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- docs: one entry point for the documentation, the current state of the staged workflows and where the sites are published (#72)
+
 ## [4.2.6] - 2026-12-18
 
 ### Changed
