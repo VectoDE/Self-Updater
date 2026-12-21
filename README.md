@@ -38,6 +38,7 @@ checks the file with the same code the updater runs.
 - [Signed releases only](#signed-releases-only)
 - [Use it from code](#use-it-from-code)
 - [Upgrading from self-updater 1.x to 3.x](#upgrading-from-self-updater-1x-to-3x)
+- [Documentation](#documentation)
 - [Security](#security)
 
 ## Install
@@ -472,6 +473,19 @@ What changed:
 - PM2 restarts use `pm2 reload --update-env`, so a process picks up changed environment variables.
 - New: health checks, rollback, tag mode, signatures, webhooks, notifications, systemd, `rollback` and `migrate`.
 - Node.js 22 or newer is required.
+
+## Documentation
+
+Everything is in this repository; the only published pages are the configuration builder and its redirect. Each
+document has one topic:
+
+| Document                                                                 | What it covers                                                                                |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| [Architecture](docs/ARCHITECTURE.md)                                     | Modules, one update cycle, the agent and the quality gates, for people changing the code      |
+| [Security assurance case](docs/ASSURANCE.md)                             | Security requirements, threat model, trust boundaries and how common weaknesses are countered |
+| [Roadmap](docs/ROADMAP.md)                                               | What the project plans for the next twelve months                                             |
+| [GitHub workflows and published sites](docs/github-workflows/README.md)  | What runs in CI, which automation waits for activation and where the sites are published      |
+| [Issue checklist guard](docs/github-workflows/issue-checklist-guard.yml) | The staged workflow that reopens issues with open tasks                                       |
 
 ## Security
 

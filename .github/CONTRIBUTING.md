@@ -35,7 +35,8 @@ repositories in the temp directory and run `git` and `ssh-keygen` from `PATH`.
 - `src/updater.ts` runs one update cycle; `src/agent.ts` schedules cycles and starts the webhook server.
 - `src/git.ts`, `src/exec.ts`, `src/service.ts`, `src/health.ts`, `src/notify.ts` and `src/lock.ts` are the steps
   of a deployment. `src/cli/` is the `self-updater` command.
-- `site/` is the configuration builder for GitHub Pages, `examples/` holds ready-made configurations.
+- `site/` is the configuration builder published on Cloudflare Pages (GitHub Pages only forwards to it), `examples/`
+  holds ready-made configurations.
 
 ## Making a change
 
